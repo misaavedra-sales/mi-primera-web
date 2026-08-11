@@ -18,3 +18,22 @@ boton.addEventListener('click', () => {
   mensaje.textContent = saludo;
   mensaje.classList.add('mostrar');
 });
+
+const contactoForm = document.getElementById('contacto-form');
+const contactoMensaje = document.getElementById('contacto-mensaje');
+
+contactoForm.addEventListener('submit', (evento) => {
+  evento.preventDefault();
+
+  const nombre = document.getElementById('nombre').value.trim();
+
+  contactoMensaje.classList.remove('mostrar');
+  contactoMensaje.textContent = '';
+
+  void contactoMensaje.offsetWidth;
+
+  contactoMensaje.textContent = `¡Gracias, ${nombre}! Tu mensaje fue recibido.`;
+  contactoMensaje.classList.add('mostrar');
+
+  contactoForm.reset();
+});
